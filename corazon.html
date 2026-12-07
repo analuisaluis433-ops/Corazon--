@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amor por ti</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+
+    <style>
+           html, body { height: 100%; }
+        body {
+            background-color: #010719;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .container {
+            width: 500px;
+            height: 500px;
+            position: relative;
+            flex: none;
+        }
+        .container > p {
+            margin: 0;
+            font-family: serif;
+            font-size: 12px;
+            color: #B5235D;
+            transform: translate(50%, 50%);
+            text-shadow:
+                0 0 4px #ff2d6f,
+                0 0 10px #f20044,
+                0 0 20px #f20044,
+                0 0 40px #f20044;
+            animation: brillo 2s ease-in-out infinite alternate;
+        }
+        @keyframes brillo {
+            from { text-shadow: 0 0 3px #ff2d6f, 0 0 8px #f20044, 0 0 16px #f20044; }
+            to   { text-shadow: 0 0 6px #ff2d6f, 0 0 14px #f20044, 0 0 28px #f20044, 0 0 50px #f20044; }
+        }
+        /* ===== REPRODUCTOR EN EL CENTRO ===== */
+        .reproductor {
+            position: absolute;
+            left: 50%;
+            top: 47%;
+            transform: translate(-50%, -50%);
+            width: 150px;
+            text-align: center;
+            color: white;
+            font-family: sans-serif;
+        }
+        .portada {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 8px;
+            border-radius: 50%;
+            background: #3a1d5c url("portada.jpg") center / cover no-repeat;
+            box-shadow: 0 0 25px rgba(255, 45, 111, 0.7);
+        }
+        .girando {
+            animation: girar 12s linear infinite;
+        }
+        @keyframes girar {
+            to { transform: rotate(360deg); }
+        }
+        .titulo {
+            font-family: 'Great Vibes', cursive;
+            font-size: 22px;
+            line-height: 1.1;
+        }
+        .artista {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-bottom: 8px;
+        }
+        .barra {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            margin: 0 auto 10px;
+        }
+        .progreso {
+            height: 100%;
+            width: 0%;
+            background: #ff2d6f;
+            border-radius: 4px;
+        }
+        #boton {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: #ff2d6f;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 0 15px #f20044;
+        }
+        .container .amor {
+     position: absolute;
+     left: 50%;
+     top: 50%;
+     transform: translate(-50%, -50%);
+     white-space: nowrap;
+     text-align: center;
+     font-family: 'Great Vibes', cursive;
+     font-size: 32px;
+}
+        
+        
+
+ 
+        .primera {
+            position: absolute;
+            right: 246px;
+            bottom: 49px;
+        }
+        .segunda {
+            position: absolute;
+            right: 233px;
+            bottom: 74px;
+        }
+        .tercera {
+            position: absolute;
+            right: 215px;
+            bottom: 96px;
+        }
+        .cuarta {
+            position: absolute;
+            right: 196px;
+            bottom: 117px;
+        }
+        .quinta {
+            position: absolute;
+            right: 175px;
+            bottom: 136px;
+        }
+        .sexta {
+            position: absolute;
+            right: 153px;
+            bottom: 155px;
+        }
+        .septima {
+            position: absolute;
+            right: 132px;
+            bottom: 173px;
+        }
+        .octava {
+            position: absolute;
+            right: 110px;
+            bottom: 192px;
+        }
+        .novena {
+            position: absolute;
+            right: 89px;
+            bottom: 211px;
+        }
+        .decima {
+            position: absolute;
+            right: 69px;
+            bottom: 232px;
+        }
+        .decima1 {
+            position: absolute;
+            right: 51px;
+            bottom: 253px;
+        }
+        .decima2 {
+            position: absolute;
+            right: 35px;
+            bottom: 277px;
+        }
+        .decima3 {
+            position: absolute;
+            right: 24px;
+            bottom: 303px;
+        }
+        .decima4 {
+            position: absolute;
+            right: 18px;
+            bottom: 331px;
+        }
+        .decima5 {
+            position: absolute;
+            right: 20px;
+            bottom: 360px;
+        }
+        .decima6 {
+            position: absolute;
+            right: 29px;
+            bottom: 387px;
+        }
+        .decima7 {
+            position: absolute;
+            right: 44px;
+            bottom: 410px;
+        }
+        .decima8 {
+            position: absolute;
+            right: 65px;
+            bottom: 430px;
+        }
+        .decima9 {
+            position: absolute;
+            right: 89px;
+            bottom: 444px;
+        }
+        .videcima {
+            position: absolute;
+            right: 117px;
+            bottom: 453px;
+        }
+        .videcima1 {
+            position: absolute;
+            right: 145px;
+            bottom: 454px;
+        }
+        .videcima2 {
+            position: absolute;
+            right: 173px;
+            bottom: 448px;
+        }
+        .videcima3 {
+            position: absolute;
+            right: 198px;
+            bottom: 436px;
+        }
+        .videcima4 {
+            position: absolute;
+            right: 220px;
+            bottom: 417px;
+        }
+        .videcima5 {
+            position: absolute;
+            right: 237px;
+            bottom: 394px;
+        }
+        .videcima6 {
+            position: absolute;
+            right: 248px;
+            bottom: 368px;
+        }
+ 
+        
+        .primera- {
+            position: absolute;
+            right: 254px;
+            bottom: 49px;
+        }
+        .segunda- {
+            position: absolute;
+            right: 267px;
+            bottom: 74px;
+        }
+        .tercera- {
+            position: absolute;
+            right: 285px;
+            bottom: 96px;
+        }
+        .cuarta- {
+            position: absolute;
+            right: 304px;
+            bottom: 117px;
+        }
+        .quinta- {
+            position: absolute;
+            right: 325px;
+            bottom: 136px;
+        }
+        .sexta- {
+            position: absolute;
+            right: 347px;
+            bottom: 155px;
+        }
+        .septima- {
+            position: absolute;
+            right: 368px;
+            bottom: 173px;
+        }
+        .octava- {
+            position: absolute;
+            right: 390px;
+            bottom: 192px;
+        }
+        .novena- {
+            position: absolute;
+            right: 411px;
+            bottom: 211px;
+        }
+        .decima- {
+            position: absolute;
+            right: 431px;
+            bottom: 232px;
+        }
+        .decima1- {
+            position: absolute;
+            right: 449px;
+            bottom: 253px;
+        }
+        .decima2- {
+            position: absolute;
+            right: 465px;
+            bottom: 277px;
+        }
+        .decima3- {
+            position: absolute;
+            right: 476px;
+            bottom: 303px;
+        }
+        .decima4- {
+            position: absolute;
+            right: 482px;
+            bottom: 331px;
+        }
+        .decima5- {
+            position: absolute;
+            right: 480px;
+            bottom: 360px;
+        }
+        .decima6- {
+            position: absolute;
+            right: 471px;
+            bottom: 387px;
+        }
+        .decima7- {
+            position: absolute;
+            right: 456px;
+            bottom: 410px;
+        }
+        .decima8- {
+            position: absolute;
+            right: 435px;
+            bottom: 430px;
+        }
+        .decima9- {
+            position: absolute;
+            right: 411px;
+            bottom: 444px;
+        }
+        .videcima- {
+            position: absolute;
+            right: 383px;
+            bottom: 453px;
+        }
+        .videcima1- {
+            position: absolute;
+            right: 355px;
+            bottom: 454px;
+        }
+        .videcima2- {
+            position: absolute;
+            right: 327px;
+            bottom: 448px;
+        }
+        .videcima3- {
+            position: absolute;
+            right: 302px;
+            bottom: 436px;
+        }
+        .videcima4- {
+            position: absolute;
+            right: 280px;
+            bottom: 417px;
+        }
+        .videcima5- {
+            position: absolute;
+            right: 263px;
+            bottom: 394px;
+        }
+        .videcima6- {
+            position: absolute;
+            right: 252px;
+            bottom: 368px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="reproductor">
+    <div class="portada" id="portada"></div>
+    <div class="titulo">Hablate de mi</div>
+    <div class="artista">TV Girl</div>
+    <div class="barra"><div class="progreso" id="progreso"></div></div>
+    <button id="boton">▶</button>
+    <audio id="audio" src="tvgirl.mp3"></audio>
+</div>
+ 
+        <p class="primera">GUAPA</p>
+        <p class="segunda">PRECIOSA</p>
+        <p class="tercera">MI CIELO</p>
+        <p class="cuarta">MI LUZ</p>
+        <p class="quinta">MI SOL</p>
+        <p class="sexta">MI NIÑA</p>
+        <p class="septima">MI AMOR</p>
+        <p class="octava">MI BEBÉ</p>
+        <p class="novena">MI TODO</p>
+        <p class="decima">MI CIELO</p>
+        <p class="decima1">MI REINA</p>
+        <p class="decima2">TQM</p>
+        <p class="decima3">DECISIÓN</p>
+        <p class="decima4">ERES TÚ</p>
+        <p class="decima5">SOLO TÚ</p>
+        <p class="decima6">ERES MI TODO</p>
+        <p class="decima7">DESEO</p>
+        <p class="decima8">TE AMO</p>
+        <p class="decima9">TE AMO</p>
+        <p class="videcima">TE AMO</p>
+        <p class="videcima1">TE AMO</p>
+        <p class="videcima2">MI PRINCESA</p>
+        <p class="videcima3">PRCIOSA</p>
+        <p class="videcima4">POOKIE</p>
+        <p class="videcima5">CHIKISTRIKIS</p>
+        <p class="videcima6">CORAZON</p>
+ 
+        <p class="primera-">ANGEL</p>
+        <p class="segunda-">MI TODO</p>
+        <p class="tercera-">BONITA</p>
+        <p class="cuarta-">MI SOL</p>
+        <p class="quinta-">REINA</p>
+        <p class="sexta-">CIELO</p>
+        <p class="septima-">CARIÑO </p>
+        <p class="octava-">PRINCESA</p>
+        <p class="novena-">DUKI</p>
+        <p class="decima-">MI TESORO</p>
+        <p class="decima1-">MI VIDA</p>
+        <p class="decima2-">TERNURA</p>
+        <p class="decima3-">CHIVEO</p>
+        <p class="decima4-">MI POLOLA</p>
+        <p class="decima5-">CORAZON</p>
+        <p class="decima6-">EMBELESO</p>
+        <p class="decima7-">DESEO</p>
+        <p class="decima8-">PRECIOSA</p>
+        <p class="decima9-">HERMOSA</p>
+        <p class="videcima-">LINDA</p>
+        <p class="videcima1-">PERFECTA</p>
+        <p class="videcima2-">ERES MI AMOR</p>
+        <p class="videcima3-">TE APRECIO</p>
+        <p class="videcima4-">TE ADORO</p>
+        <p class="videcima5-">TE QUIERO</p>
+        <p class="videcima6-">TE AMO</p>
+    </div>
+     <script>
+        // ajusta el tamaño en pantallas pequeñas
+        function fit() {
+            var c = document.querySelector('.container');
+            var s = Math.min(1, window.innerWidth / 520, window.innerHeight / 520);
+            c.style.transform = 'scale(' + s + ')';
+        }
+        fit(); window.addEventListener('resize', fit);
+
+        // reproductor
+        var audio = document.getElementById('audio');
+        var boton = document.getElementById('boton');
+        var portada = document.getElementById('portada');
+        var progreso = document.getElementById('progreso');
+
+        boton.addEventListener('click', function () {
+            if (audio.paused) {
+                audio.play();
+                boton.textContent = '❚❚';
+                portada.classList.add('girando');
+            } else {
+                audio.pause();
+                boton.textContent = '▶';
+                portada.classList.remove('girando');
+            }
+        });
+        audio.addEventListener('timeupdate', function () {
+            progreso.style.width = (audio.currentTime / audio.duration) * 100 + '%';
+        });
+    </script>
+</body>
+</html>
+ 

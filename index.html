@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un mensaje especial para ti</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Courier+Prime&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* tu paleta */
+            --rosa-fucsia: #B5235D;
+            --rosa-oscuro: #AC1F53;
+            --azul-intenso: #0D144D;
+            --azul-medianoche: #060B30;
+            --azul-casi-negro: #010719;
+            --negro: #010302;
+            --blanco: #FFFFFF;
+            /* colores pop de la foto */
+            --pop-rosa: #ff1fc3;
+            --pop-azul: #0a8bff;
+        }
+        html, body { height: 100%; margin: 0; }
+        body {
+            background: var(--negro);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Courier Prime', monospace;
+        }
+
+        
+        body::before, body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::before {
+            background: radial-gradient(circle at 0% 100%, var(--pop-rosa) 0%, transparent 60%);
+            opacity: 0.55;
+        }
+        body::after {
+            background: radial-gradient(circle at 100% 0%, var(--pop-azul) 0%, transparent 60%);
+            opacity: 0.55;
+        }
+
+        .titulo {
+            position: relative;
+            z-index: 2;
+            font-family: 'DM Serif Display', serif;
+            font-style: italic;
+            font-weight: normal;
+            font-size: 42px;
+            line-height: 1.1;
+            text-align: center;
+            color: var(--blanco);
+            /* efecto de impresión desalineada */
+            text-shadow: 3px 3px 0 var(--pop-azul), -3px -3px 0 var(--pop-rosa);
+            margin: 0 14px 44px;
+            transition: opacity 0.6s;
+        }
+        .pista {
+            position: relative;
+            z-index: 2;
+            color: var(--blanco);
+            font-size: 16px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 34px;
+            animation: latir 1.5s ease-in-out infinite;
+            transition: opacity 0.6s;
+        }
+        @keyframes latir { 50% { transform: scale(1.1); } }
+
+        .sobre {
+            position: relative;
+            z-index: 2;
+            width: 300px;
+            height: 200px;
+            background: var(--pop-azul);
+            border-radius: 6px;
+            box-shadow: 8px 8px 0 var(--pop-rosa);
+            cursor: pointer;
+            transition: opacity 0.6s, transform 0.6s;
+        }
+        .papel {
+            position: absolute;
+            left: 15px;
+            bottom: 10px;
+            width: 270px;
+            height: 180px;
+            background: var(--blanco);
+            border-radius: 4px;
+            z-index: 1;
+            transition: transform 0.7s ease 0.6s;
+        }
+        .izq, .der, .abajo, .solapa { position: absolute; width: 0; height: 0; }
+        .izq {
+            left: 0; top: 0; z-index: 3;
+            border-top: 100px solid transparent;
+            border-bottom: 100px solid transparent;
+            border-left: 150px solid var(--pop-rosa);
+        }
+        .der {
+            right: 0; top: 0; z-index: 3;
+            border-top: 100px solid transparent;
+            border-bottom: 100px solid transparent;
+            border-right: 150px solid var(--pop-rosa);
+        }
+        .abajo {
+            left: 0; bottom: 0; z-index: 3;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-bottom: 105px solid var(--rosa-fucsia);
+            border-radius: 0 0 6px 6px;
+            filter: drop-shadow(0 -2px 0 var(--negro));
+        }
+        .solapa {
+            left: 0; top: 0; z-index: 4;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 105px solid var(--pop-azul);
+            transform-origin: top;
+            filter: drop-shadow(0 3px 0 var(--negro));
+            transition: transform 0.6s, z-index 0.6s;
+        }
+        .sello {
+            position: absolute;
+            left: 50%;
+            top: 88px;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            font-size: 34px;
+            color: var(--blanco);
+            text-shadow: 2px 2px 0 var(--negro);
+            transition: opacity 0.3s;
+        }
+        .sobre.abierto .solapa { transform: rotateX(180deg); z-index: 0; }
+        .sobre.abierto .sello { opacity: 0; }
+        .sobre.abierto .papel { transform: translateY(-110px); }
+        .sobre.abierto { cursor: default; }
+
+        
+        .hoja {
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            width: min(88vw, 340px);
+            max-height: 90vh;
+            overflow-y: auto;
+            box-sizing: border-box;
+            padding: 16px 20px 22px;
+            background: var(--negro);
+            border: 2px solid var(--pop-rosa);
+            border-radius: 6px;
+            box-shadow: 8px 8px 0 var(--pop-azul);
+            color: var(--blanco);
+            font-size: 16px;
+            line-height: 1.5;
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%, -40%) scale(0.85);
+            transition: opacity 0.8s, transform 0.8s;
+            z-index: 10;
+        }
+        .hoja .foto {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            object-position: center 25%;
+            border-radius: 3px;
+            margin-bottom: 16px;
+        }
+        .hoja p { margin: 0 0 12px; }
+        .hoja .saludo {
+            font-family: 'DM Serif Display', serif;
+            font-style: italic;
+            font-size: 28px;
+            text-shadow: 2px 2px 0 var(--pop-azul);
+        }
+        .hoja .firma {
+            font-family: 'DM Serif Display', serif;
+            font-style: italic;
+            font-size: 22px;
+            text-align: right;
+            text-shadow: 2px 2px 0 var(--pop-rosa);
+        }
+        .hoja .cancion {
+            font-size: 13px;
+            opacity: 0.8;
+            text-align: right;
+            color: var(--pop-azul);
+            margin-bottom: 6px;
+        }
+        .nota {
+            margin-top: 10px;
+            border-top: 1px dashed var(--pop-rosa);
+            padding-top: 10px;
+            font-size: 13px;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+        .nota summary {
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--pop-rosa);
+        }
+        .nota p { margin: 8px 0 0; }
+        .boton {
+            display: block;
+            width: fit-content;
+            margin: 16px auto 0;
+            padding: 10px 22px;
+            background: var(--pop-rosa);
+            color: var(--blanco);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 14px;
+            border-radius: 3px;
+            box-shadow: 4px 4px 0 var(--pop-azul);
+        }
+
+        body.leyendo .hoja { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
+        body.leyendo .sobre,
+        body.leyendo .titulo,
+        body.leyendo .pista { opacity: 0; pointer-events: none; }
+
+        
+        .caer {
+            position: fixed;
+            top: -30px;
+            pointer-events: none;
+            z-index: 20;
+            animation: caer linear forwards;
+        }
+        @keyframes caer { to { transform: translateY(110vh) rotate(40deg); } }
+    </style>
+</head>
+<body>
+
+    <h1 class="titulo">Un mensaje especial para ti</h1>
+
+    <div class="sobre" id="sobre">
+        <div class="papel"></div>
+        <div class="izq"></div>
+        <div class="der"></div>
+        <div class="abajo"></div>
+        <div class="solapa"></div>
+        <div class="sello">❤</div>
+    </div>
+    <p class="pista">Toca el sobre</p>
+
+
+    <div class="hoja" id="hoja">
+        <img class="foto" src="foto.jpg" alt="">
+        <p class="saludo">Mi cielo,</p>
+        <p>Hay canciones que hablan de lo que se pierde. Yo quise usar una para hablarte de lo que encontré: a ti.</p>
+        <p>Cada cosita tuya se volvió un monumento para mí: tu risa, tu sudadera en mi silla, el mensaje que me mandas sin razón, la forma en que dices mi nombre. No son cosas olvidadas, son los lugares más bonitos de mi día.</p>
+        <p>No quiero llevarme nada que no sea mío. Solo quiero quedarme contigo: con tu calma, con tu cariño y con todo lo que haces sin darte cuenta para hacerme feliz.</p>
+        <p>Te amo, y quiero que cada día sea una prueba de eso.</p>
+        <p class="firma">Con todo mi amor,<br><P></P>ara ti</p>
+        <p class="cancion">♪ Taking What's Not Yours · TV Girl</p>
+
+        <details class="nota">
+            <summary>Por qué esta canción</summary>
+            <p>Esta canción habla de cómo los objetos de todos los días se convierten en monumentos de una relación. Yo me quedé con esa idea y le di la vuelta.</p>
+            <p>Para mí, cada detalle pequeño tuyo es un monumento a lo que estamos construyendo, no a lo que se acabó. Por eso, contigo, hasta lo más sencillo se siente grande.</p>
+        </details>
+
+        <a class="boton" href="corazon.html">Abrir mi regalo</a>
+    </div>
+
+    <script>
+        var sobre = document.getElementById('sobre');
+        var abierto = false;
+        var colores = ['#ff1fc3', '#0a8bff', '#ffffff'];
+
+        sobre.addEventListener('click', function () {
+            if (abierto) return;
+            abierto = true;
+            sobre.classList.add('abierto');
+            setTimeout(function () {
+                document.body.classList.add('leyendo');
+                lluvia();
+            }, 1800);
+        });
+
+        function lluvia() {
+            var n = 0;
+            var t = setInterval(function () {
+                var c = document.createElement('span');
+                c.className = 'caer';
+                c.textContent = '♥';
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.color = colores[Math.floor(Math.random() * colores.length)];
+                c.style.fontSize = (12 + Math.random() * 18) + 'px';
+                c.style.animationDuration = (4 + Math.random() * 4) + 's';
+                document.body.appendChild(c);
+                setTimeout(function () { c.remove(); }, 8500);
+                if (++n > 35) clearInterval(t);
+            }, 250);
+        }
+    </script>
+</body>
+</html>
